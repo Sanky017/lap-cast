@@ -1,0 +1,40 @@
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Secrets / local config ---
+.env
+.env.*
+!.env.example
+.embarko/
+credentials
+
+# --- Generated data & artifacts (regenerate locally) ---
+artifacts/
+data/cache/
+data/
+outputs/
+eval/report*.json
+*.tmp
+*.pkl
+*.pt
+*.onnx
+
+# --- Packaged archives (not source) ---
+*.zip
+*.tar.gz
+*.tar
+
+# --- Editors / OS ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

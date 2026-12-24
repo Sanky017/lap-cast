@@ -1,0 +1,29 @@
+name: LapCast CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install CPU PyTorch wheel
+        run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Install LapCast and pinned extras
+        run: python -m pip install -e ".[all]"
+      - name: Ruff
+        run: python -m ruff check src tests scripts
+      - name: Offline tests
+        run: python -m pytest -q
+      - name: Synthetic deep-vs-persistence evaluation gate
+        run: python scripts/ci_gate.py
