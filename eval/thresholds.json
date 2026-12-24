@@ -1,0 +1,10 @@
+{
+  "description": "Pre-registered synthetic CI gate criteria. These are acceptance thresholds, not measured model results.",
+  "interval_coverage_target": 0.8,
+  "synthetic_deep_gate": {
+    "model": "gru",
+    "max_mae_ratio_to_persistence": 0.99,
+    "seed": 42,
+    "minimum_test_rows": 100
+  }
+}
