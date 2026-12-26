@@ -38,3 +38,6 @@ eval/report*.json
 Thumbs.db
 .idea/
 .vscode/
+
+# The served artifact is 743 bytes and reproducible; ship it so deploy/ runs as-is.
+!deploy/artifacts/*.pkl
