@@ -150,7 +150,7 @@ def health():
 
 @app.get("/api/sessions")
 def list_openf1_sessions(
-    year: int = Query(2024, ge=2018, le=2035),
+    year: int = Query(2024, ge=2023, le=2035),
     session_type: Literal["Race", "Qualifying", "Practice", "Sprint", "all"] = "Race",
     refresh: bool = False,
 ):

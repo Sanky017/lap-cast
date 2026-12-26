@@ -2,6 +2,14 @@
 
 LapCast is a CPU-oriented Formula 1 lap-time forecasting portfolio project. It combines an OpenF1 data pipeline, leakage-aware race-grouped evaluation, classical baselines, gradient boosting, and optional PyTorch quantile models. Forecasts return p10/p50/p90 estimates for the next 1, 3, or 5 laps, in seconds, relative to the driver's stint-start baseline.
 
+## Live demo
+
+- App: <https://lapcast.embarko.app> (dashboard at `/`, API reference at `/docs`)
+- The deployed artifact was trained in this repository against 24 real OpenF1 2024 race sessions
+  with race-disjoint interval calibration on 4 held-out calibration races; provenance is in
+  `deploy/artifacts/training_summary.json`.
+- The served model is a trained persistence model, not the uncalibrated fallback.
+
 This is an independent educational project, not an official Formula 1 product. Synthetic metrics below are explicitly labelled and must not be interpreted as real racing performance.
 
 ## Results from the local 2024 OpenF1 run

@@ -18,7 +18,7 @@ dist/
 credentials
 
 # --- Generated data & artifacts (regenerate locally) ---
-artifacts/
+/artifacts/
 data/cache/
 data/
 outputs/

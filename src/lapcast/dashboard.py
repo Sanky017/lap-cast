@@ -7,6 +7,8 @@ DASHBOARD_HTML = r"""<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10151d">
   <title>LapCast | Race Pace Studio</title>
+  <meta name="description" content="LapCast: import an OpenF1 session, forecast p10/p50/p90 lap pace, and compare pit-window scenarios under explicit assumptions.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310151d'/%3E%3Cpath d='M14 42 L26 22 L34 34 L42 26 L50 42' stroke='%23ff2d3f' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root{color-scheme:dark;--bg:#0b1017;--panel:#121a24;--panel2:#17212d;--line:#263443;--text:#edf3f8;--muted:#9baaba;--red:#ff554d;--red2:#ff806c;--lime:#b7ef77;--amber:#ffd17c;--blue:#75c8ff;--shadow:0 18px 50px #0005}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#263346 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -36,9 +38,9 @@ DASHBOARD_HTML = r"""<!doctype html>
       <div class="panel-body">
         <div class="import-box">
           <div class="import-title">Import real session data <span>OpenF1 · public</span></div>
-          <p class="import-copy">Choose a session and driver to fill the pace form from cleaned laps. First fetch needs internet; refresh bypasses the local cache. Completed sessions are replay data, not out-of-sample validation.</p>
+          <p class="import-copy">Choose a session and driver to fill the pace form from cleaned laps. OpenF1 public history starts in 2023, so earlier seasons are not available here. First fetch needs internet; refresh bypasses the local cache. Completed sessions are replay data, not out-of-sample validation.</p>
           <div class="import-grid">
-            <div class="field"><label for="data-year">Season year</label><input id="data-year" type="number" min="2018" max="2035" value="2024"></div>
+            <div class="field"><label for="data-year">Season year</label><input id="data-year" type="number" min="2023" max="2035" value="2024"></div>
             <div class="field"><label for="data-type">Session type</label><select id="data-type"><option>Race</option><option>Qualifying</option><option>Practice</option><option>Sprint</option><option value="all">All</option></select></div>
             <div class="field full"><label for="data-session">Session</label><select id="data-session" disabled><option>Load sessions first</option></select></div>
             <div class="field full"><label for="data-driver">Driver · latest clean stint</label><select id="data-driver" disabled><option>Load session drivers first</option></select></div>
@@ -146,7 +148,7 @@ DASHBOARD_HTML = r"""<!doctype html>
     importStatus('Connecting to OpenF1 or reading the local session cache…');
     try {
       const year=Number(byId('data-year').value), type=byId('data-type').value;
-      if(!Number.isInteger(year)||year<2018||year>2035)throw new Error('Choose a season year from 2018 to 2035.');
+      if(!Number.isInteger(year)||year<2023||year>2035)throw new Error('OpenF1 covers 2023 onward. Choose a season year from 2023 to 2035.');
       const params=new URLSearchParams({year:String(year),session_type:type});
       if(byId('data-refresh').checked)params.set('refresh','true');
       const data=await getJson(`/api/sessions?${params.toString()}`);state.sessions=data.sessions||[];
