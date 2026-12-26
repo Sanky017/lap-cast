@@ -1,6 +1,10 @@
 # LapCast
 
+[![LapCast CI](https://github.com/Sanky017/lap-cast/actions/workflows/ci.yml/badge.svg)](https://github.com/Sanky017/lap-cast/actions/workflows/ci.yml)
+
 LapCast is a CPU-oriented Formula 1 lap-time forecasting portfolio project. It combines an OpenF1 data pipeline, leakage-aware race-grouped evaluation, classical baselines, gradient boosting, and optional PyTorch quantile models. Forecasts return p10/p50/p90 estimates for the next 1, 3, or 5 laps, in seconds, relative to the driver's stint-start baseline.
+
+![LapCast dashboard: Yas Marina session imported, three-lap forecast with p10-p90 band](docs/dashboard-live.png)
 
 ## Live demo
 
@@ -170,5 +174,5 @@ Use the measured-number templates only after reviewing the report:
 
 - [`docs/WRITEUP_TEMPLATE.md`](docs/WRITEUP_TEMPLATE.md)
 - [`docs/RESUME_BULLETS.md`](docs/RESUME_BULLETS.md)
-- [`docs/MODEL_CARD_TEMPLATE.md`](docs/MODEL_CARD_TEMPLATE.md)
+- [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md)
 - [`docs/VERIFICATION_CHECKLIST.md`](docs/VERIFICATION_CHECKLIST.md)
