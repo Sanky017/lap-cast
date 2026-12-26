@@ -47,16 +47,16 @@ Use these **only** with the exact verified values in section 5, and keep the qua
 | # | Claim | Evidence | Status | Guidance |
 |---|---|---|---|---|
 | A1 | Local-first MVP, not a hosted product | Runs via `uvicorn` on 127.0.0.1; `/docs` + `/openapi.json` 200 on your machine | **USER-REPORTED** | Say "local-first" / "runs locally". Never "deployed" or "in production". |
-| A2 | Ingests OpenF1 session data | `src/lapcast/openf1.py`; routes `GET /api/sessions`, `GET /api/sessions/{key}/drivers` (`api.py:151,194`) | **VERIFIED-IN-REPO** | Claim the capability. The *end-to-end import flow* is **UNVERIFIED** — see A3. |
-| A3 | The import flow works end-to-end in the browser | Implemented in `dashboard.py` + `api.py` v2 files; never executed | **UNVERIFIED** | Highest-risk claim. Test before an interviewer asks to see it. Until then phrase as "built" not "validated". |
+| A2 | Ingests OpenF1 session data | `src/lapcast/openf1.py`; routes `GET /api/sessions`, `GET /api/sessions/{key}/drivers` (`api.py:151,194`) | **VERIFIED-IN-REPO + OBSERVED LIVE** | Claim the capability; the end-to-end flow is now demonstrated — see A3. |
+| A3 | The import flow works end-to-end in the browser | Browser-driven run against live OpenF1: 30 sessions listed, 19 drivers imported, forecast rendered (`docs/dashboard-live.png`); same flow reachable at <https://lapcast.embarko.app> | **VERIFIED — OBSERVED** | Safe to claim "imports a real session and produces a forecast". State that it was checked on 2024 races and that pre-2023 is unavailable. |
 | A4 | Manual-entry fallback | Dashboard manual inputs + "Reset example" | **VERIFIED-IN-REPO** | Safe. Browser behaviour still untested. |
 | A5 | Forecast at 1/3/5-lap horizons, p10/p50/p90 | `dataset.py` horizons; pinball-loss quantile models in `models/deep.py` | **VERIFIED-IN-REPO** | Safe. |
 | A6 | Pit-window scenario comparison | `POST /strategy` (`api.py:359`), `simulate_pit_window` (`strategy.py:10`) | **VERIFIED-IN-REPO** | Safe **only** with "assumption-based / scenario" wording. |
 | A7 | Report download | Dashboard JSON export | **VERIFIED-IN-REPO** | Safe as "JSON report export". Not PDF. |
 | A8 | OpenAPI reference at `/docs` | FastAPI default | **USER-REPORTED** (HTTP 200) | Safe. |
-| A9 | Public data coverage from 2018 | UI/API gate `ge=2018` (`api.py:153`, `dashboard.py:41,149`) but OpenF1 history starts **2023** | **DO-NOT-CLAIM** | Known inconsistency. Say "2023 onward" until FastF1 is added or the gate is corrected. |
+| A9 | Public data coverage | Gate corrected to `ge=2023` (`api.py`), UI `min="2023"`, and `year=2021` now returns 422 | **VERIFIED — CORRECTED** | Say "2023 onward". The old 2018/2023 inconsistency is closed. |
 | A10 | Covers 2021 data | OpenF1 has no pre-2023 laps | **DO-NOT-CLAIM** | This is the gap you flagged. Don't imply multi-season coverage. |
-| A11 | Multi-season model | Trained artifact is 2024-only (`fit_rows=13793`, `calibration_rows=3953`) | **DO-NOT-CLAIM** | Say "2024 season". |
+| A11 | Multi-season model | Shipped artifact trained on 2024 only (24 races, 11,161 fit rows, 4 calibration races) | **DO-NOT-CLAIM** | Say "2024 season". |
 
 ### B. Data engineering claims
 
@@ -94,10 +94,10 @@ Use these **only** with the exact verified values in section 5, and keep the qua
 | D2 | 443-byte serialized artifact | persistence artifact | **USER-REPORTED** | Safe; pair with "CPU-only". |
 | D3 | Hardware: Celeron N4000, Win10, Py3.11.9 | README benchmark table | **USER-REPORTED** | Safe, and it makes the latency more credible. |
 | D4 | FastAPI forecast endpoint | `POST /forecast` (`api.py:322`) | **VERIFIED-IN-REPO** / `/docs` 200 **USER-REPORTED** | Fine. |
-| D5 | "Deployed a FastAPI endpoint" (old `RESUME_BULLETS.md` wording) | Nothing deployed publicly | **DO-NOT-CLAIM** | ⚠️ **Fix this.** "Deployed" implies hosting. Say "built" / "served locally". |
+| D5 | "Deployed a FastAPI endpoint" | Live at <https://lapcast.embarko.app>; `/health`, `/docs`, `/forecast`, `/strategy` all 200 | **VERIFIED — LIVE** | "Deployed" is now accurate. Prefer "deployed a FastAPI service" and offer the URL. |
 | D6 | ONNX parity "tested to X max abs error" (old bullets) | `test_onnx.py`, `verify_onnx.py` exist | **UNVERIFIED** | Do not state a max-abs-error figure. The test has never been run against your saved GRU artifact. |
-| D7 | Tests pass | Earlier `15 passed, 1 skipped` on Python 3.14; `13 passed` per README | **USER-REPORTED, STALE** | Don't quote a count. Repo now has **18 test functions** after the new API/data tests, none run. Say "offline test suite" or rerun first. |
-| D8 | Lint clean | `ruff` reported passing earlier | **USER-REPORTED, STALE** | Same: don't quote until rerun on the current files. |
+| D7 | Tests pass | `17 passed, 1 skipped` on Python 3.13 locally (ONNX skipped, torch absent); CI green on 3.11 and 3.12 for runs #1–#3 | **VERIFIED** | Safe to say "offline test suite passes; ONNX tests need torch". |
+| D8 | Lint clean | CI runs `ruff check src tests scripts` on every push; runs #1–#3 passed | **VERIFIED (CI)** | Safe to claim lint is enforced in CI. |
 
 ### E. Overall framing claims
 
@@ -116,11 +116,11 @@ Use these **only** with the exact verified values in section 5, and keep the qua
 
 The three claims most likely to break under questioning, in order:
 
-1. **A3 — the importer.** It's the flashiest feature and the least validated. Run it once end-to-end (import a 2024 race → driver → forecast → report) and screenshot it. If it fails, either fix it or drop A2/A3 from the resume and lead with the evaluation work, which is genuinely strong.
-2. **D5 — "deployed."** Gingerbread word that invites "where can I try it?" Delete it.
-3. **C11 / D6 — calibrated intervals and ONNX parity.** Both are implemented, neither has produced a verified number. Describe them as design choices, not results.
+1. ~~**A3 — the importer.**~~ **Closed.** Driven end to end against live OpenF1 in a browser; screenshot in the README.
+2. ~~**D5 — "deployed."**~~ **Closed.** The service is live and public; "deployed" is now accurate.
+3. **C11 / D6 — calibrated intervals and ONNX parity.** Still open. The calibrator is implemented and the shipped artifact carries calibration margins, but no calibrated coverage report has been produced and ONNX parity has not been measured. Describe both as design choices, not results.
 
-Then fix the standing inconsistency in **A9/A10** — either correct the year gate to 2023 or add the FastF1 source — because an interviewer who tries a 2021 season will hit the same gap you did.
+**A9 is also closed** (the year floor is now 2023). **A10 stays open**: there is still no pre-2023 source, so an interviewer who asks for 2021 will hit a real limit. Keep saying "2023 onward" until a FastF1 adapter lands. A chronological record of this work is in [`WORK_LOG.md`](WORK_LOG.md).
 
 ## 7. Interview-ready one-liner
 
